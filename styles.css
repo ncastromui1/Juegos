@@ -1,0 +1,373 @@
+/* ============================================
+   TRES EN RAYA - RESPONSIVE STYLES
+   ============================================ */
+
+/* 1. ROOT VARIABLES */
+:root {
+  /* Colors */
+  --color-primary: #333;
+  --color-text: #000;
+  --color-bg: #fff;
+  --color-border: #ccc;
+  --color-hover: #f9f9f9;
+  --color-focus: #0066cc;
+  --color-button: #007bff;
+  --color-button-hover: #0056b3;
+  --color-button-disabled: #ccc;
+  --color-winning: #FFD700;
+  --color-winning-border: #4CAF50;
+
+  /* Spacing */
+  --gap: 4px;
+  --padding-header: 20px;
+  --padding-footer: 20px;
+
+  /* Cell Sizes (will be adjusted by media queries) */
+  --cell-size: 44px;
+
+  /* Border & Radius */
+  --border-radius-button: 4px;
+  --border-width-cell: 2px;
+  --border-width-focus: 2px;
+  --focus-outline-offset: 2px;
+}
+
+/* 2. RESET & BASE STYLES */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: #fafafa;
+}
+
+/* 3. LAYOUT: FLEXBOX CONTAINER */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+/* 4. HEADER */
+header {
+  width: 100%;
+  padding: var(--padding-header);
+  text-align: center;
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+header .subtitle {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 5. MAIN CONTENT */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 20px;
+}
+
+/* 6. STATUS DISPLAY */
+.status {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  min-height: 1.5em;
+  text-align: center;
+  color: var(--color-primary);
+  transition: color 200ms ease;
+}
+
+/* 7. BOARD GRID (3x3) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell-size));
+  grid-template-rows: repeat(3, var(--cell-size));
+  gap: var(--gap);
+  padding: 12px;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+/* Board disabled state (FS2 - máquina pensando) */
+.board:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.board.disabled .cell {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 8. CELL BUTTONS */
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: var(--border-width-cell) solid var(--color-border);
+  border-radius: var(--border-radius-button);
+  cursor: pointer;
+  transition: all 150ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* Hover state */
+.cell:hover:not(:disabled) {
+  background-color: var(--color-hover);
+  transform: scale(1.05);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Focus state (Accessibility) */
+.cell:focus {
+  outline: var(--border-width-focus) solid var(--color-focus);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* Occupied cell (X or O placed) */
+.cell:not(:empty) {
+  background-color: #f0f0f0;
+  cursor: default;
+}
+
+/* Disabled cell (not playable) */
+.cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background-color: #f5f5f5;
+}
+
+/* Winning line highlight (FS3) */
+.cell.winning {
+  background-color: var(--color-winning) !important;
+  border-color: var(--color-winning-border) !important;
+  border-width: 3px;
+  animation: pulse-winning 400ms ease-in-out;
+}
+
+@keyframes pulse-winning {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* 9. FOOTER & BUTTON */
+footer {
+  width: 100%;
+  padding: var(--padding-footer);
+  text-align: center;
+  background-color: #f5f5f5;
+  border-top: 1px solid var(--color-border);
+}
+
+#new-game-btn {
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius-button);
+  background-color: var(--color-button);
+  color: white;
+  cursor: pointer;
+  transition: all 200ms ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+#new-game-btn:hover:not(:disabled) {
+  background-color: var(--color-button-hover);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+#new-game-btn:focus {
+  outline: var(--border-width-focus) solid var(--color-focus);
+  outline-offset: var(--focus-outline-offset);
+}
+
+#new-game-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+#new-game-btn:disabled {
+  background-color: var(--color-button-disabled);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MEDIA QUERIES
+   ============================================ */
+
+/* TABLET: 480px - 768px */
+@media (min-width: 480px) {
+  :root {
+    --cell-size: 60px;
+  }
+
+  header h1 {
+    font-size: 32px;
+  }
+
+  .board {
+    padding: 16px;
+  }
+
+  .status {
+    font-size: 24px;
+  }
+}
+
+/* DESKTOP: > 768px */
+@media (min-width: 768px) {
+  :root {
+    --cell-size: 90px;
+  }
+
+  header h1 {
+    font-size: 40px;
+  }
+
+  .board {
+    padding: 20px;
+  }
+
+  .status {
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+
+  #new-game-btn {
+    padding: 14px 40px;
+    font-size: 18px;
+  }
+
+  main {
+    padding: 40px 20px;
+  }
+}
+
+/* LARGE DESKTOP: > 1200px */
+@media (min-width: 1200px) {
+  :root {
+    --cell-size: 100px;
+  }
+
+  #app {
+    justify-content: center;
+  }
+
+  main {
+    padding: 60px;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY: FOCUS VISIBLE & HIGH CONTRAST
+   ============================================ */
+
+/* Ensure high contrast for accessibility */
+@media (prefers-contrast: more) {
+  .cell {
+    border-width: 3px;
+  }
+
+  #new-game-btn {
+    box-shadow: 0 0 0 3px var(--color-focus);
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   DARK MODE SUPPORT (Optional)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #e0e0e0;
+    --color-bg: #333;
+    --color-border: #555;
+    --color-hover: #444;
+    --color-primary: #1a1a1a;
+  }
+
+  body {
+    background-color: #1a1a1a;
+  }
+
+  header {
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+  }
+
+  footer {
+    background-color: #262626;
+    border-top-color: #555;
+  }
+
+  .board {
+    background-color: #2a2a2a;
+  }
+
+  .cell {
+    background-color: #333;
+    border-color: #555;
+    color: #e0e0e0;
+  }
+
+  .cell:hover:not(:disabled) {
+    background-color: #444;
+  }
+
+  .status {
+    color: #e0e0e0;
+  }
+}
